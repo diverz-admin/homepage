@@ -27,6 +27,17 @@ const tabs: ChipTab[] = [
 
 export default function GlobalMarketingTabs() {
   const [active, setActive] = useState(tabs[0].id);
+  /**
+   * 탭마다 다시 그린 횟수. 두 패널을 모두 HTML에 내보내되(검색엔진/AI가
+   * 고르지 않은 탭 본문도 읽게) 고른 패널만 보인다. 예전처럼 탭을 고를
+   * 때마다 그 패널을 새로 그려 Reveal 애니메이션이 다시 돌게 key 를 바꾼다.
+   */
+  const [mounts, setMounts] = useState<Record<string, number>>({});
+  const select = (id: string) => {
+    if (id === active) return;
+    setActive(id);
+    setMounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
 
   return (
     // 좌우 여백은 여기서 따로 손대지 않는다 — 서비스 상세 지면 전체가
@@ -56,7 +67,7 @@ export default function GlobalMarketingTabs() {
         <ChipTabs
           tabs={tabs}
           selected={active}
-          onSelect={setActive}
+          onSelect={select}
           layoutId="global-marketing-tab-pill"
           className="mx-0 px-0"
         />
@@ -77,11 +88,18 @@ export default function GlobalMarketingTabs() {
           그대로 얹어야 "박스가 아니라 페이지 전체가 이어진다"는 인상이
           난다. */}
       <div className="mt-14 sm:mt-16">
-        {active === "ecommerce" ? (
+        <div
+          key={`ecommerce-${mounts.ecommerce ?? 0}`}
+          hidden={active !== "ecommerce"}
+        >
           <EcommerceMarketing />
-        ) : (
+        </div>
+        <div
+          key={`hospital-${mounts.hospital ?? 0}`}
+          hidden={active !== "hospital"}
+        >
           <HospitalMarketing />
-        )}
+        </div>
       </div>
     </div>
   );

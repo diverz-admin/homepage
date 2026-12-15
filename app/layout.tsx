@@ -11,6 +11,7 @@ import {
   BLUEEGG,
   GOOGLE_SITE_VERIFICATION,
   KEYWORDS,
+  KNOWS_ABOUT,
   NAVER_SITE_VERIFICATION,
   OG_IMAGE,
   RSS_ALTERNATE,
@@ -107,6 +108,8 @@ const organizationLd = {
     addressCountry: "KR",
   },
   brand: BLUEEGG,
+  areaServed: "KR",
+  knowsAbout: KNOWS_ABOUT,
 };
 
 const websiteLd = {

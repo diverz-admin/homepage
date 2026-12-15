@@ -9,7 +9,7 @@ import WorkLink from "@/components/work-link";
 import { MenuHorizontal } from "@/components/ui/menu-horizontal";
 import JsonLd from "@/components/json-ld";
 import { services } from "@/lib/site";
-import { BLUEEGG, SITE_URL, pageMetadata } from "@/lib/seo";
+import { BLUEEGG, SERVICE_OFFERS, SITE_URL, pageMetadata } from "@/lib/seo";
 
 /**
  * 히어로 상단에 고정으로 서는 서비스명(영문).
@@ -61,9 +61,22 @@ export function generateStaticParams() {
 const metaDescriptions: Record<string, string> = {
   imc: "흩어진 채널을 하나의 메시지로 묶는 다이버즈 IMC 마케팅. 브랜드 진단부터 채널 믹스, 전환 퍼널 설계까지 함께합니다.",
   performance: "META/GDN/NAVER 광고를 ROAS 중심으로 운영하는 다이버즈 퍼포먼스 마케팅. 데이터로 소재와 타깃을 개선합니다.",
-  viral: "바이럴 마케팅 솔루션 블루에그. 네이버 블로그/카페/리뷰와 리워드 캠페인을 수수료 부담 없이 운영합니다.",
-  global: "중국 콰징 입점부터 샤오홍슈/도우인 현지 마케팅까지 연결하는 다이버즈 글로벌 마케팅입니다.",
+  viral: "실행형 셀프 마케팅 플랫폼 블루에그. 네이버 플레이스/쇼핑/쿠팡 리워드와 리뷰 캠페인을 대행 수수료 없이 직접 운영합니다.",
+  global: "중국 콰징 입점, 샤오홍슈/도우인 현지 마케팅, 중국인 유입 병원 마케팅까지 연결하는 다이버즈 글로벌 마케팅입니다.",
   contents: "영상, 상세페이지, 숏폼, 광고 소재까지 기획부터 제작까지 함께하는 다이버즈 콘텐츠 제작 서비스입니다.",
+};
+
+/**
+ * 검색 결과 제목. 화면에는 나오지 않고 브라우저 탭과 검색 결과에만 보인다.
+ * 사람들이 실제로 검색하는 말("대행", "실행형 셀프 마케팅")을 앞에 둔다.
+ * 뒤의 "| 다이버즈 DIVERZ"는 루트 레이아웃의 title.template 이 붙인다.
+ */
+const metaTitles: Record<string, string> = {
+  imc: "IMC 마케팅 대행",
+  performance: "퍼포먼스 마케팅 대행",
+  viral: "실행형 셀프 마케팅 블루에그",
+  global: "중국/글로벌 마케팅",
+  contents: "광고 영상/콘텐츠 제작",
 };
 
 export async function generateMetadata({
@@ -76,7 +89,7 @@ export async function generateMetadata({
   if (!service) return { title: "SERVICE" };
   return pageMetadata({
     path: `/service/${service.slug}`,
-    title: `${service.name} | SERVICE`,
+    title: metaTitles[service.slug] ?? `${service.name} | SERVICE`,
     description: metaDescriptions[service.slug] ?? service.summary,
   });
 }
@@ -128,6 +141,16 @@ export default async function ServiceDetailPage({
             areaServed: "KR",
             provider: { "@id": `${SITE_URL}/#organization` },
             ...(service.slug === "viral" && { brand: BLUEEGG }),
+            ...(SERVICE_OFFERS[service.slug] && {
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: service.name,
+                itemListElement: SERVICE_OFFERS[service.slug].map((name) => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name },
+                })),
+              },
+            }),
           },
           {
             "@context": "https://schema.org",

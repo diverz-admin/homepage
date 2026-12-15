@@ -186,6 +186,23 @@ export default function ViralProgramTabs({
   blueEgg: React.ReactNode;
 }) {
   const [active, setActive] = useState(tabs[0].id);
+  /**
+   * 탭마다 다시 그린 횟수. 세 패널을 모두 HTML에 내보내되(검색엔진/AI가
+   * 고르지 않은 탭 본문도 읽게) 고른 패널만 보인다. 예전처럼 탭을 고를
+   * 때마다 그 패널을 새로 그려 Reveal 애니메이션이 다시 돌게 key 를 바꾼다
+   * (components/global-marketing-tabs.tsx 와 같은 방식).
+   */
+  const [mounts, setMounts] = useState<Record<string, number>>({});
+  const select = (id: string) => {
+    if (id === active) return;
+    setActive(id);
+    setMounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  };
+  const panel = (id: string, content: React.ReactNode) => (
+    <div key={`${id}-${mounts[id] ?? 0}`} hidden={active !== id}>
+      {content}
+    </div>
+  );
 
   return (
     /* 위 여백(.section-gap)은 없다 — 이 탭이 지면의 첫 덩어리라, 여기서 또
@@ -210,7 +227,7 @@ export default function ViralProgramTabs({
         <ChipTabs
           tabs={tabs}
           selected={active}
-          onSelect={setActive}
+          onSelect={select}
           layoutId="viral-program-tab-pill"
           className="mx-0 px-0"
         />
@@ -228,9 +245,9 @@ export default function ViralProgramTabs({
           다른 상품과 같은 결의 온전한 본문이라, 박스에 담으면 페이지 속
           페이지처럼 보인다(글로벌 탭과 같은 규칙). */}
       <div className="mt-14 sm:mt-16">
-        {active === "blueegg" && blueEgg}
-        {active === "viral" && <ViralMarketing />}
-        {active === "reward" && <RewardMarketing />}
+        {panel("blueegg", blueEgg)}
+        {panel("viral", <ViralMarketing />)}
+        {panel("reward", <RewardMarketing />)}
       </div>
     </div>
   );

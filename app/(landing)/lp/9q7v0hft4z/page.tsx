@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   title: "네이버 쇼핑 상위노출 무료 진단",
   description:
     "팔리지 않는 건 상품 탓이 아닙니다. 다이버즈가 지금 내 상품 순위를 무료로 진단해 드립니다.",
+  // 루트 레이아웃의 canonical(홈)을 물려받지 않게 비운다. noindex 지면이
+  // 홈을 원본으로 가리키면 검색엔진에 엇갈린 신호가 된다.
+  alternates: {},
   robots: {
     index: false,
     follow: false,

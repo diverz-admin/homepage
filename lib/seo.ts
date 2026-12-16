@@ -40,6 +40,13 @@ export const SELF_MARKETING_DEFINITION =
   "실행형 셀프 마케팅은 대행사에 맡기지 않고 브랜드가 캠페인을 직접 신청하면, 실제 노출/리뷰 작업의 실행과 순위 확인까지 플랫폼이 맡는 셀프 마케팅입니다. 정보나 도구만 주는 교육형/도구형 셀프 마케팅과 달리 실행까지 이어집니다.";
 
 /**
+ * 다이버즈의 공식 외부 채널(schema.org Organization.sameAs).
+ * 검색엔진/AI가 diverz.kr 과 이 채널들을 같은 회사로 묶는 단서다.
+ * 오너가 공식 채널이라고 알려 준 주소만 넣는다(2026-12-16 네이버 블로그).
+ */
+export const SAME_AS = ["https://blog.naver.com/ollalalala"] as const;
+
+/**
  * 다이버즈가 다루는 분야(schema.org Organization.knowsAbout).
  * AI 검색이 "이 회사는 무엇을 하는 곳인가"를 묶을 때 쓰는 단서다.
  * 화면 어딘가에 실제로 나오는 서비스만 적는다.

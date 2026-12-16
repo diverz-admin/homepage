@@ -1,6 +1,7 @@
 import { company, services, stats } from "@/lib/site";
 import {
   BLUEEGG,
+  SAME_AS,
   SELF_MARKETING_DEFINITION,
   SERVICE_OFFERS,
   SITE_DESCRIPTION,
@@ -71,6 +72,7 @@ const body = `# ${SITE_NAME}
 - 사업자등록번호: ${company.bizNumber}
 - 주소: ${company.addressFull}
 - 이메일: ${company.email}
+- 공식 블로그: ${SAME_AS.join(", ")}
 - 슬로건: ${company.slogan.join(", ")}
 - 실적: ${statLine}
 - 운영 플랫폼: ${BLUEEGG.name}(${BLUEEGG.url}), 다이버즈가 운영하는 실행형 셀프 마케팅 플랫폼

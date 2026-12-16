@@ -42,9 +42,15 @@ export const SELF_MARKETING_DEFINITION =
 /**
  * 다이버즈의 공식 외부 채널(schema.org Organization.sameAs).
  * 검색엔진/AI가 diverz.kr 과 이 채널들을 같은 회사로 묶는 단서다.
- * 오너가 공식 채널이라고 알려 준 주소만 넣는다(2026-12-16 네이버 블로그).
+ * 오너가 공식 채널이라고 알려 준 주소만 넣는다(2026-12-16 네이버 블로그/인스타그램).
+ * label 은 llms.txt 에 채널 이름으로 나간다.
  */
-export const SAME_AS = ["https://blog.naver.com/ollalalala"] as const;
+export const OFFICIAL_CHANNELS = [
+  { label: "네이버 블로그", url: "https://blog.naver.com/ollalalala" },
+  { label: "인스타그램", url: "https://www.instagram.com/diverz.kr" },
+] as const;
+
+export const SAME_AS = OFFICIAL_CHANNELS.map((c) => c.url);
 
 /**
  * 다이버즈가 다루는 분야(schema.org Organization.knowsAbout).

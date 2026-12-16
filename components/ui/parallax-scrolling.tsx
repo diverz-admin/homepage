@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import GradientLine from "@/components/gradient-line";
 import { Fragment, useEffect, useRef } from "react";
@@ -158,7 +158,7 @@ export default function ParallaxHero({
               <>
                 <video
                   src={videoSrc}
-                  poster={src}
+                  poster={posterSrc(src)}
                   autoPlay
                   muted
                   loop
@@ -325,4 +325,15 @@ function HeroServiceLinks({
       </div>
     </nav>
   );
+}
+
+/**
+ * 영상 대기 이미지(poster) 주소. poster 는 next/image 를 거치지 않아 예전에는
+ * 원본 JPG(약 1.6MB)를 그대로 받았다. getImageProps 로 최적화 사본 주소를
+ * 얻는다 — width 960 의 2x 사본이 w=1920 이라, 아래 산호 레이어(sizes 100vw)가
+ * PC 에서 받는 사본과 같은 파일이다. 정적 export(unoptimized)에서는 원본
+ * 주소가 그대로 나온다.
+ */
+function posterSrc(src: string) {
+  return getImageProps({ src, alt: "", width: 960, height: 540 }).props.src;
 }

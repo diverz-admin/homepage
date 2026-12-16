@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -38,6 +39,11 @@ export interface CoverflowCarouselProps {
   fade?: number;
   /** Any CSS length. Everything else is derived from it, so the rake scales. */
   cardWidth?: string;
+  /**
+   * next/image 의 sizes — cardWidth 를 미디어 쿼리로 옮겨 적은 값.
+   * sizes 에는 clamp() 를 쓸 수 없어서 따로 받는다.
+   */
+  imageSizes?: string;
   /** Space between cards, as a fraction of card width. */
   gap?: number;
   loop?: boolean;
@@ -58,6 +64,7 @@ export function CoverflowCarousel({
   falloff = 0.56,
   fade = 0.1,
   cardWidth = "clamp(148px, 22vw, 260px)",
+  imageSizes = "260px",
   gap = 0.05,
   loop = true,
   showCaption = false,
@@ -384,12 +391,16 @@ export function CoverflowCarousel({
                 )}
                 style={{ width: "var(--cf-card)" }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                {/* 예전에는 <img> 로 원본(장당 약 2MB PNG)을 그대로 받았다 —
+                    카드는 220~480px 인데 홈 전체가 12MB 를 넘겼다(12-16 측정).
+                    next/image 로 카드 크기에 맞춘 사본을 받는다. 그림은 같다. */}
+                <Image
                   src={slide.src}
                   alt={slide.alt}
+                  fill
+                  sizes={imageSizes}
                   draggable={false}
-                  className="h-full w-full select-none object-cover"
+                  className="select-none object-cover"
                 />
 
                 {/* 정면에 가까울수록 카드 전체가 고르게 어두워지는 스크림 —

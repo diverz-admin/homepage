@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/json-ld";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -76,12 +77,14 @@ const TRAIT_SPANS = [
 const TRAIT_CARD_DARK =
   "text-white [&_h3]:text-white [&_p]:text-white/75 [&_svg]:text-white";
 
-export const metadata: Metadata = pageMetadata({
+const PAGE = {
   path: "/recruiting",
   title: "RECRUITING: 마케터/콘텐츠 PD 채용",
   description:
     "다이버즈 하반기 채용. 퍼포먼스 마케팅 팀장, 콘텐츠팀 PD, 광고 영업기획 팀장을 모집합니다.",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 /**
  * 지원 메일 링크. 직군을 넘기면 제목까지 채워진 메일이 열려서, 받는 쪽에서
@@ -281,6 +284,13 @@ function Position({
 export default function RecruitingPage() {
   return (
     <>
+      <JsonLd
+        data={pageJsonLd({
+          ...PAGE,
+          type: "WebPage",
+          crumb: "RECRUITING",
+        })}
+      />
       <RecruitHero
         label={recruit.hero.label}
         question={recruit.hero.question}

@@ -98,6 +98,14 @@ const organizationLd = {
   image: `${SITE_URL}${OG_IMAGE}`,
   description: SITE_DESCRIPTION,
   email: company.email,
+  // 문의 창구. 하단/CONTACT 에 나오는 메일과 같다.
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    email: company.email,
+    areaServed: "KR",
+    availableLanguage: "Korean",
+  },
   slogan: company.slogan.join(", "),
   // 대표자. schema.org에 "대표" 속성이 따로 없어 employee + jobTitle로 적는다.
   employee: { "@type": "Person", name: company.ceo, jobTitle: "대표이사" },

@@ -84,6 +84,7 @@ export default function ServiceStack() {
           slides={SERVICE_SLIDES}
           label="다이버즈 서비스"
           cardWidth="clamp(220px, 26vw, 480px)"
+          imageSizes="(min-width: 1846px) 480px, (min-width: 846px) 26vw, 220px"
           showNavigation
           showPagination
         />

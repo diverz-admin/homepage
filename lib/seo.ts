@@ -196,3 +196,49 @@ export function pageMetadata({
     },
   };
 }
+
+/**
+ * 하위 페이지의 구조화 데이터 — 페이지 종류(WebPage 계열)와 "홈 > 페이지"
+ * 경로(BreadcrumbList). 서비스 페이지는 Service 를 따로 쓰므로 여기를 쓰지
+ * 않는다(app/(site)/service/[slug]/page.tsx). crumb 은 화면 메뉴 이름과 맞춘다.
+ */
+export function pageJsonLd({
+  path,
+  type,
+  crumb,
+  title,
+  description,
+  extra,
+}: {
+  path: string;
+  type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  crumb: string;
+  title: string;
+  description: string;
+  /** 페이지 객체에 덧붙일 속성(예: CollectionPage 의 mainEntity). */
+  extra?: Record<string, unknown>;
+}) {
+  const url = `${SITE_URL}${path}`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": type,
+      "@id": `${url}#webpage`,
+      url,
+      name: `${title} | ${SITE_NAME}`,
+      description,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      ...extra,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "홈", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: crumb, item: url },
+      ],
+    },
+  ];
+}

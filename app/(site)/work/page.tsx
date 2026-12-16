@@ -1,15 +1,38 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/json-ld";
 import GradientLine from "@/components/gradient-line";
 import PageHero from "@/components/page-hero";
 import WorkProjects from "@/components/work-projects";
+import { workProjects } from "@/lib/site";
+import { SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
+/** 영상 제작 갈래의 프로젝트 목록 — 화면 격자와 같은 데이터(lib/site.ts). */
+const WORK_LIST = {
+  "@type": "ItemList",
+  name: "다이버즈 영상 제작 프로젝트",
+  numberOfItems: workProjects.length,
+  itemListElement: workProjects.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: `${p.client} ${p.title}`,
+      genre: p.role,
+      image: `${SITE_URL}${p.thumb}`,
+      producer: { "@id": `${SITE_URL}/#organization` },
+    },
+  })),
+};
+
+const PAGE = {
   path: "/work",
   title: "WORK: 브랜드 캠페인 영상/마케팅 포트폴리오",
   description:
     "다이버즈가 함께한 브랜드와 프로젝트 기록입니다. 유심사, LG U+, 신한투자증권, 타이틀리스트 등 브랜드 캠페인 영상과 브랜디드 콘텐츠 제작 사례를 소개합니다.",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 /**
  * WORK — 배너 아래로 곧장 갈래 탭과 격자가 오는 단순한 페이지.
@@ -22,6 +45,14 @@ export const metadata: Metadata = pageMetadata({
 export default function WorkPage() {
   return (
     <>
+      <JsonLd
+        data={pageJsonLd({
+          ...PAGE,
+          type: "CollectionPage",
+          crumb: "WORK",
+          extra: { mainEntity: WORK_LIST },
+        })}
+      />
       {/* who-we-are·service와 같은 히어로 — 다크 배경 + GradientLine 제목.
           설명글은 두지 않는다. 무엇을 해 왔는지는 바로 아래 컷 격자가
           말하고 있어서, 그 위에 세 줄로 다시 적으면 같은 말을 두 번 한다.

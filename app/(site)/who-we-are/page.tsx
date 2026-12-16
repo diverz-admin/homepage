@@ -8,7 +8,7 @@ import { process, team } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/who-we-are",
-  title: "WHO WE ARE",
+  title: "WHO WE ARE: IMC 마케팅 그룹 회사 소개",
   description:
     "다이버즈는 브랜드의 본질을 탐색하고, 전략과 실행으로 성장을 함께 만들어내는 IMC 마케팅 파트너입니다.",
 });

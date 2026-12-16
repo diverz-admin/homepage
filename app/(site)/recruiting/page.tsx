@@ -78,7 +78,7 @@ const TRAIT_CARD_DARK =
 
 export const metadata: Metadata = pageMetadata({
   path: "/recruiting",
-  title: "RECRUITING",
+  title: "RECRUITING: 마케터/콘텐츠 PD 채용",
   description:
     "다이버즈 하반기 채용. 퍼포먼스 마케팅 팀장, 콘텐츠팀 PD, 광고 영업기획 팀장을 모집합니다.",
 });

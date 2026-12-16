@@ -25,6 +25,21 @@ const nextConfig: NextConfig = isStaticExport
       // 정적 export에는 이미지 최적화 서버가 없다.
       images: { unoptimized: true, remotePatterns },
     }
-  : { images: { remotePatterns } };
+  : {
+      images: { remotePatterns },
+      // www.diverz.kr 이 같은 페이지를 200 으로 그대로 내주고 있어서,
+      // Bing 이 모든 페이지를 두 벌(같은 제목)로 보고 있었다. 정식 주소
+      // (lib/seo.ts SITE_URL)로 영구 이동시켜 한 벌로 모은다.
+      async redirects() {
+        return [
+          {
+            source: "/:path*",
+            has: [{ type: "host" as const, value: "www.diverz.kr" }],
+            destination: "https://diverz.kr/:path*",
+            permanent: true,
+          },
+        ];
+      },
+    };
 
 export default nextConfig;

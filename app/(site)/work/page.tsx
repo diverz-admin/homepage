@@ -6,9 +6,9 @@ import WorkProjects from "@/components/work-projects";
 
 export const metadata: Metadata = pageMetadata({
   path: "/work",
-  title: "WORK",
+  title: "WORK: 브랜드 캠페인 영상/마케팅 포트폴리오",
   description:
-    "다이버즈가 함께한 브랜드와 프로젝트 기록입니다.",
+    "다이버즈가 함께한 브랜드와 프로젝트 기록입니다. 유심사, LG U+, 신한투자증권, 타이틀리스트 등 브랜드 캠페인 영상과 브랜디드 콘텐츠 제작 사례를 소개합니다.",
 });
 
 /**

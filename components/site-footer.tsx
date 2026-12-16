@@ -1,7 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { company, companyProfile, nav } from "@/lib/site";
+import { BLUEEGG, OFFICIAL_CHANNELS } from "@/lib/seo";
+
+/* 하단 Channel 링크 — 공식 채널(lib/seo.ts OFFICIAL_CHANNELS)과 운영 중인
+   플랫폼 블루에그. 구조화 데이터 sameAs 와 같은 주소를 화면에도 걸어 두면
+   검색엔진이 "사이트가 직접 밝힌 공식 채널"로 확인할 수 있다. */
+const channels = [
+  ...OFFICIAL_CHANNELS.map((c) => ({ label: c.en, url: c.url })),
+  { label: "BLUEEGG", url: BLUEEGG.url },
+];
 
 export default function SiteFooter() {
   return (
@@ -76,6 +85,26 @@ export default function SiteFooter() {
                   >
                     E. {company.email}
                   </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-bold text-white">Channel</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                    {channels.map((c) => (
+                      <li key={c.url}>
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-flex items-center gap-0.5 text-muted transition-colors hover:text-accent"
+                        >
+                          {c.label}
+                          <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </dd>
               </div>
             </dl>

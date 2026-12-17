@@ -10,7 +10,15 @@ import Bubbles from "@/components/bubbles";
 import GradientLine from "@/components/gradient-line";
 import ServiceStack from "@/components/service-stack";
 import { TextRevealByWord } from "@/components/ui/text-reveal";
+import type { Metadata } from "next";
 import { cases, company } from "@/lib/site";
+import { INDEX_ROBOTS, RSS_ALTERNATE } from "@/lib/seo";
+
+/** 홈의 canonical/robots. 나머지 메타데이터는 app/layout.tsx 값을 그대로 쓴다. */
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: RSS_ALTERNATE },
+  robots: INDEX_ROBOTS,
+};
 
 export default function Home() {
   return (

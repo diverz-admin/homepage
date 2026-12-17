@@ -4,7 +4,8 @@ export const SITE_URL = "https://diverz.kr";
 // "다이버즈"로 검색했을 때 영문 DIVERZ와 같은 브랜드로 묶이도록 한글명을 함께 둔다.
 export const SITE_NAME = "다이버즈 DIVERZ";
 export const DEFAULT_TITLE = "다이버즈 DIVERZ — DIVE DEEP, RISE FAST";
-export const OG_IMAGE = "/images/hero-deep.png";
+// 링크 공유 미리보기와 구조화 데이터 이미지. hero-deep.png 와 같은 그림, 같은 크기의 JPG 경량본.
+export const OG_IMAGE = "/images/hero-deep-og.jpg";
 
 /**
  * 외부 서비스에서 발급받는 값. 비어 있으면 해당 태그/스크립트를 출력하지 않는다.
@@ -162,6 +163,22 @@ export const RSS_ALTERNATE = {
 };
 
 /**
+ * 실제 페이지에만 다는 색인 설정. 루트 레이아웃에 두면 404 페이지까지
+ * 물려받아, Next 가 자동으로 넣는 noindex 와 엇갈린 robots 태그가 둘 생긴다.
+ */
+export const INDEX_ROBOTS: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
+};
+
+/**
  * 페이지별 메타데이터. openGraph/twitter는 layout 값과 깊게 합쳐지지 않고
  * 통째로 덮이므로, 이미지 등 공통 값을 여기서 매번 함께 채운다.
  */
@@ -179,6 +196,7 @@ export function pageMetadata({
     title,
     description,
     alternates: { canonical: path, types: RSS_ALTERNATE },
+    robots: INDEX_ROBOTS,
     openGraph: {
       type: "website",
       locale: "ko_KR",

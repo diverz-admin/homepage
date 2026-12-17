@@ -39,8 +39,10 @@ export const metadata: Metadata = {
   authors: [{ name: company.name, url: SITE_URL }],
   creator: company.name,
   publisher: company.name,
+  // canonical 과 robots 는 루트에 두지 않는다. 404 페이지가 물려받으면 없는
+  // 주소가 홈을 원본으로 가리키고 robots 태그가 둘 생긴다. 홈은
+  // app/(site)/page.tsx, 하위 페이지는 lib/seo.ts pageMetadata 가 단다.
   alternates: {
-    canonical: "/",
     types: RSS_ALTERNATE,
   },
   openGraph: {
@@ -57,17 +59,6 @@ export const metadata: Metadata = {
     title: DEFAULT_TITLE,
     description: plain(company.positioning),
     images: [OG_IMAGE],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
   },
   // 각 값은 <meta name="..." content="..." /> 로 출력된다. 빈 값은 넣지 않는다.
   verification: {
